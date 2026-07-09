@@ -23,7 +23,7 @@ export default function HeroSection() {
                         </p>
 
                         {/* Buttons with Links */}
-                        <div className="flex flex-col sm:flex-row gap-4">
+                        {/* <div className="flex flex-col sm:flex-row gap-4">
                             <a href="#offerings">
                                 <Button className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 py-6 text-base shadow-md hover:translate-y-[-2px] transition-all">
                                     View Class Schedule
@@ -37,7 +37,7 @@ export default function HeroSection() {
                                     Corporate Inquiries
                                 </Button>
                             </a>
-                        </div>
+                        </div> */}
 
                         {/* Location Tag */}
                         <p className="text-muted text-sm mt-6 flex items-center gap-2 font-medium">

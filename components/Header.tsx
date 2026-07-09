@@ -38,16 +38,19 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
 
           {/* Logo Section */}
-          <div className="shrink-0 flex items-center gap-2 cursor-pointer" onClick={(e) => handleScroll(e as any, 'home')}>
+          <div
+            className="shrink-0 flex items-center gap-2 cursor-pointer group"
+            onClick={(e) => handleScroll(e as any, 'home')}
+          >
             <Image
               src="/logo.jpeg"
               alt="Yoga with Maha"
               width={60}
               height={60}
-              className='w-12 h-12 rounded-full object-cover border border-primary/20'
+              className="w-12 h-12 rounded-full object-cover border border-primary/20 group-hover:border-primary/60 group-hover:scale-105 transition-all duration-300"
               priority
             />
-            <span className="font-heading font-bold text-xl text-primary hidden sm:block">
+            <span className="font-heading font-bold text-xl text-primary hidden sm:block group-hover:opacity-80 transition-opacity duration-300">
               Yoga with Maha
             </span>
           </div>
@@ -59,9 +62,11 @@ export default function Header() {
                 key={link.name}
                 href={`#${link.href}`}
                 onClick={(e) => handleScroll(e, link.href)}
-                className="text-sm font-medium text-foreground/80 hover:text-primary hover:underline underline-offset-4 transition-all"
+                className="relative text-sm font-medium text-foreground/80 hover:text-primary transition-colors duration-300 py-1 group"
               >
                 {link.name}
+                {/* Animated Underline */}
+                <span className="absolute left-0 bottom-0 w-full h-[2px] bg-primary origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 rounded-full" />
               </a>
             ))}
           </nav>
@@ -73,7 +78,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="bg-primary-foreground/10 p-2 rounded-full hover:bg-secondary hover:text-primary transition-all"
+              className="bg-primary/5 text-foreground/70 p-2 rounded-full hover:bg-primary hover:text-white hover:shadow-md transition-all duration-300 ease-out"
             >
               <Instagram className="w-5 h-5" />
             </a>
@@ -82,7 +87,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="bg-primary-foreground/10 p-2 rounded-full hover:bg-secondary hover:text-primary transition-all"
+              className="bg-primary/5 text-foreground/70 p-2 rounded-full hover:bg-primary hover:text-white hover:shadow-md transition-all duration-300 ease-out"
             >
               <Linkedin className="w-5 h-5" />
             </a>
@@ -90,7 +95,7 @@ export default function Header() {
 
           {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden p-2 text-foreground hover:bg-secondary rounded-md transition-colors"
+            className="md:hidden p-2 text-foreground hover:bg-primary/10 hover:text-primary rounded-md transition-all duration-300"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -99,11 +104,11 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation Dropdown - Now Buttery Smooth */}
+      {/* Mobile Navigation Dropdown */}
       <nav
         className={`absolute top-full left-0 w-full bg-white/95 backdrop-blur-md shadow-lg border-b border-border md:hidden py-4 px-6 space-y-2 z-50 transition-all duration-300 ease-in-out origin-top ${mobileMenuOpen
-            ? 'opacity-100 translate-y-0 visible pointer-events-auto'
-            : 'opacity-0 -translate-y-4 invisible pointer-events-none'
+          ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+          : 'opacity-0 -translate-y-4 invisible pointer-events-none'
           }`}
       >
         {navLinks.map((link) => (
@@ -111,18 +116,20 @@ export default function Header() {
             key={link.name}
             href={`#${link.href}`}
             onClick={(e) => handleScroll(e, link.href)}
-            className="block px-4 py-3 text-base font-medium text-foreground hover:bg-secondary/50 hover:text-primary rounded-lg transition-colors"
+            className="block px-4 py-3 text-base font-medium text-foreground/80 hover:bg-primary/5 hover:text-primary hover:translate-x-2 rounded-lg transition-all duration-300 ease-out"
           >
             {link.name}
           </a>
         ))}
+
+        {/* Mobile Socials */}
         <div className="flex gap-4 pt-4 px-4 border-t border-border/50 mt-2">
           <a
             href="https://www.instagram.com/yogawithmaha"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            className="bg-primary/10 p-2 rounded-full hover:bg-secondary hover:text-primary transition-all"
+            className="bg-primary/5 text-foreground/70 p-2 rounded-full hover:bg-primary hover:text-white transition-all duration-300 ease-out"
           >
             <Instagram className="w-5 h-5" />
           </a>
@@ -131,7 +138,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="bg-primary/10 p-2 rounded-full hover:bg-secondary hover:text-primary transition-all"
+            className="bg-primary/5 text-foreground/70 p-2 rounded-full hover:bg-primary hover:text-white transition-all duration-300 ease-out"
           >
             <Linkedin className="w-5 h-5" />
           </a>

@@ -20,7 +20,7 @@ export default function InstructorSection() {
                         MEET YOUR GUIDE
                     </p>
                     <h2 className="text-primary text-3xl md:text-4xl font-heading font-bold mb-4 text-foreground">
-                        The Heart Behind YogaWithMaha
+                        About Yoga with Maha
                     </h2>
                     <p className="text-muted text-lg font-sans leading-relaxed">
                         Led by internationally certified instructor Maha, creating a safe space where well-being starts on the mat and flows into every role we play.
@@ -29,7 +29,7 @@ export default function InstructorSection() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 items-center">
                     <div className="h-full flex flex-col items-center justify-between px-8">
-                        <Image src="/about4.jpg" alt="Instructor" width={300} height={300} className='w-full rounded-4xl border-5 border-primary mb-6' />
+                        <Image src="/about3.jpg" alt="Instructor" width={300} height={300} className='w-full rounded-4xl border-5 border-primary mb-6' />
 
                         <div className="flex flex-wrap justify-center md:justify-between gap-5 md:gap-0 w-full my-10 md:my-0 ">
                             <div className="text-center border-4 border-primary rounded-tl-[40px] rounded-br-[40px] px-4 py-2">
@@ -51,7 +51,13 @@ export default function InstructorSection() {
                             The Heart Behind YogaWithMaha
                         </h3> */}
                         <p className="text-foreground leading-relaxed mb-6">
-                            YogaWithMaha is founded and led by Maha & Ashar, a dynamic couple dedicated to holistic wellness. As the lead guide, Maha is a passionate yoga practitioner and Internationally certified instructor (Yoga Alliance USA). She helps individuals reconnect with their body, mind, and breath. Her teaching philosophy blends traditional yogic wisdom with modern lifestyle needs, making yoga accessible, practical, and truly transformative. With a deep understanding of the pressures of modern life, Maha creates a safe space where well-being starts on the mat and flows into every role we play.
+                            Mahawash Ashar aka Maha is a certified & registered yoga instructor (RYT200, Yoga Alliance int USA) and corporate wellness facilitator, dedicated to guiding individuals toward a healthier, more mindful way of living.
+                        </p>
+                        <p className="text-foreground leading-relaxed mb-6">
+                            With a background in marketing, banking, and education, Maha has held leadership roles across industries—but it was her deep passion for wellness that led her to her true calling: yoga. Her journey from the corporate world to the yoga mat is fueled by a desire to inspire transformation through movement, breath, and self-awareness.
+                        </p>
+                        <p className="text-foreground leading-relaxed mb-6">
+                            Through Yoga with Maha, she empowers both individuals and organizations to embrace balance, presence, and holistic well-being—one breath at a time
                         </p>
                         <ul className="space-y-3 mb-8">
                             {highlights.map((item) => (
@@ -72,6 +78,6 @@ export default function InstructorSection() {
                     </div>
                 </div>
             </div>
-        </section>
+        </section >
     )
 }

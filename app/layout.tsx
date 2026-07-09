@@ -2,6 +2,7 @@ import React from "react"
 import type { Metadata } from 'next'
 import { Roboto, Abhaya_Libre } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react' // Standard Vercel analytics import
+import WhatsAppFloat from '@/components/WhatsAppFloat'
 import './globals.css'
 
 // 1. Configure Yoga-Specific Fonts
@@ -54,6 +55,7 @@ export default function RootLayout({
     <html lang="en" className={`${abhaya.className} ${roboto.className}`}>
       <body className="font-body antialiased bg-secondary/30 text-[#2D1B4D]">
         {children}
+        <WhatsAppFloat />
         <Analytics />
       </body>
     </html>

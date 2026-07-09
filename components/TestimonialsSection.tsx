@@ -32,12 +32,12 @@ const reviews = [
     text: "MAHA is an amazing yoga instructor — calm, patient, and truly inspiring. Her classes are always well-balanced, uplifting, and perfectly tailored to all levels..."
   },
   {
-    id: 2,
-    name: "A Rizvi",
-    rating: 1,
+    id: 10,
+    name: "Huma Mohiuddin",
+    rating: 5,
     role: "",
-    image: "https://api.dicebear.com/7.x/initials/svg?seed=A+Rizvi",
-    text: "I contacted but after one response didn’t receive answer to my query. Clear and timely communication is essential for good service. I was hoping to get some assistance regarding classes and timings."
+    image: "https://api.dicebear.com/7.x/initials/svg?seed=Huma+Mohiuddin",
+    text: "Maha is an excellent teacher. I always look forward for her class she has eyes on all her students and takes good care of postures. We have a very healthy environment in our class 😍"
   },
   {
     id: 3,
@@ -96,14 +96,6 @@ const reviews = [
     text: "I have started yoga with Maha and I m loving every moment of it.. she is the best instructor focusing on every single person."
   },
   {
-    id: 10,
-    name: "Huma Mohiuddin",
-    rating: 5,
-    role: "",
-    image: "https://api.dicebear.com/7.x/initials/svg?seed=Huma+Mohiuddin",
-    text: "Maha is an excellent teacher. I always look forward for her class she has eyes on all her students and takes good care of postures. We have a very healthy environment in our class 😍"
-  },
-  {
     id: 11,
     name: "Maheen Farhan",
     rating: 5,
@@ -142,6 +134,14 @@ const reviews = [
     role: "",
     image: "https://api.dicebear.com/7.x/initials/svg?seed=Noshin+Waseem",
     text: "Very calm and refreshing. Much needed after our monotonous routines. Well organised and highly recommended! 🌊🤍"
+  },
+  {
+    id: 2,
+    name: "A Rizvi",
+    rating: 1,
+    role: "",
+    image: "https://api.dicebear.com/7.x/initials/svg?seed=A+Rizvi",
+    text: "I contacted but after one response didn’t receive answer to my query. Clear and timely communication is essential for good service. I was hoping to get some assistance regarding classes and timings."
   },
   {
     id: 16,

@@ -2,24 +2,57 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { MapPin, Mail, Phone, Send, CheckCircle, ChevronDown } from 'lucide-react';
+import { MapPin, Mail, Phone, Send, CheckCircle, ChevronDown, AlertCircle } from 'lucide-react';
+import { CONTACT } from '@/lib/contact';
+
+type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 const ContactSection = () => {
-    const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+    const [formStatus, setFormStatus] = useState<FormStatus>('idle');
+    const [errorMessage, setErrorMessage] = useState('');
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+    });
+
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    ) => {
+        setFormData((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setFormStatus('submitting');
-        // Simulate API call
-        await new Promise((resolve) => setTimeout(resolve, 1500));
-        setFormStatus('success');
+        setErrorMessage('');
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error ?? 'Failed to send message');
+            }
+
+            setFormStatus('success');
+            setFormData({ name: '', email: '', subject: '', message: '' });
+        } catch (err) {
+            setFormStatus('error');
+            setErrorMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+        }
     };
 
     return (
         <section id="contact" className="py-12 sm:py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                {/* Header - Aligned with your Gallery changes */}
                 {/* Header Section */}
                 <div className="text-center max-w-3xl mx-auto mb-12">
                     <p className="text-primary text-xs font-bold uppercase tracking-widest font-sans mb-3">
@@ -46,7 +79,7 @@ const ContactSection = () => {
                                 <div className="p-6 bg-green-50/50 dark:bg-green-900/20 text-primary rounded-xl border border-primary flex flex-col items-center text-center animate-in fade-in zoom-in duration-300">
                                     <CheckCircle className="w-12 h-12 mb-3" />
                                     <p className="font-bold text-xl">Message Sent!</p>
-                                    <p className="mt-2">Thank you. We'll be in touch shortly.</p>
+                                    <p className="mt-2">Thank you. We&apos;ll be in touch shortly.</p>
                                     <button
                                         onClick={() => setFormStatus('idle')}
                                         className="mt-6 text-sm font-semibold underline hover:text-green-800"
@@ -58,12 +91,21 @@ const ContactSection = () => {
                                 /* Contact Form */
                                 <form onSubmit={handleSubmit} className="space-y-6">
 
+                                    {formStatus === 'error' && (
+                                        <div className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
+                                            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                                            <p>{errorMessage}</p>
+                                        </div>
+                                    )}
+
                                     {/* Name */}
                                     <div className="relative">
                                         <input
                                             type="text"
                                             id="name"
                                             required
+                                            value={formData.name}
+                                            onChange={handleChange}
                                             disabled={formStatus === 'submitting'}
                                             className="peer block w-full px-4 py-3 text-foreground bg-background border border-foreground rounded-lg appearance-none focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder-transparent"
                                             placeholder="Your Name"
@@ -82,6 +124,8 @@ const ContactSection = () => {
                                             type="email"
                                             id="email"
                                             required
+                                            value={formData.email}
+                                            onChange={handleChange}
                                             disabled={formStatus === 'submitting'}
                                             className="peer block w-full px-4 py-3 text-foreground bg-background border border-foreground rounded-lg appearance-none focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder-transparent"
                                             placeholder="Email Address"
@@ -98,8 +142,11 @@ const ContactSection = () => {
                                     <div className="relative">
                                         <select
                                             id="subject"
+                                            required
+                                            value={formData.subject}
+                                            onChange={handleChange}
+                                            disabled={formStatus === 'submitting'}
                                             className="block w-full px-4 py-3 text-foreground bg-background border border-foreground rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all appearance-none cursor-pointer"
-                                            defaultValue=""
                                         >
                                             <option value="" disabled>Select a Topic</option>
                                             <option value="classes">Class Inquiry</option>
@@ -117,6 +164,8 @@ const ContactSection = () => {
                                             id="message"
                                             rows={4}
                                             required
+                                            value={formData.message}
+                                            onChange={handleChange}
                                             disabled={formStatus === 'submitting'}
                                             className="peer block w-full px-4 py-3 text-foreground bg-background border border-foreground rounded-lg appearance-none focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none placeholder-transparent"
                                             placeholder="How can we help?"
@@ -159,13 +208,13 @@ const ContactSection = () => {
                                 <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary shrink-0">
                                     <Mail className="w-5 h-5" />
                                 </div>
-                                <a href="mailto:yogawithmahaofficial@gmail.com" className="font-medium hover:text-primary transition">yogawithmahaofficial@gmail.com</a>
+                                <a href={`mailto:${CONTACT.email}`} className="font-medium hover:text-primary transition">{CONTACT.email}</a>
                             </div>
                             <div className="flex items-center gap-4 text-muted">
                                 <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary shrink-0">
                                     <Phone className="w-5 h-5" />
                                 </div>
-                                <a href="tel:+923008288402" className="font-medium hover:text-primary transition">+92 300 8288402</a>
+                                <a href={`tel:${CONTACT.phone}`} className="font-medium hover:text-primary transition">{CONTACT.phoneDisplay}</a>
                             </div>
                         </div>
                     </div>

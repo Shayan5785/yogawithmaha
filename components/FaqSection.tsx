@@ -15,6 +15,8 @@ import {
     MessageCircle
 } from 'lucide-react';
 import Link from 'next/link';
+import { getWhatsAppUrl } from '@/lib/contact';
+import { WhatsAppIcon } from './WhatsAppFloat';
 
 // --- Data Configuration ---
 const categories = [
@@ -220,12 +222,12 @@ const FaqSection = () => {
                         </p>
                         <div className="flex flex-wrap gap-4">
                             <Link href="#contact" className="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:bg-primary/90 transition shadow-md flex items-center gap-2 justify-center w-full md:w-auto">
+                                <WhatsAppIcon className="w-4 h-4" />
+                                Book on WhatsApp
+                            </Link>
+                            <Link href={getWhatsAppUrl()} className="bg-transparent border-2 border-primary text-primary px-8 py-3 rounded-full font-semibold hover:bg-secondary transition flex items-center gap-2 justify-center w-full md:w-auto" target="_blank" rel="noopener noreferrer">
                                 <Mail className="w-4 h-4" />
                                 Contact Me
-                            </Link>
-                            <Link href="https://wa.me/#" className="bg-transparent border-2 border-primary text-primary px-8 py-3 rounded-full font-semibold hover:bg-secondary transition flex items-center gap-2 justify-center w-full md:w-auto" target="_blank" rel="noopener noreferrer">
-                                <MessageCircle className="w-4 h-4" />
-                                Chat on WhatsApp
                             </Link>
                         </div>
                     </div>
