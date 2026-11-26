@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
-import { MapPin } from 'lucide-react'
+import { Instagram, MapPin } from 'lucide-react'
 import Image from 'next/image'
+import { CONTACT } from '@/lib/contact'
 
 export default function HeroSection() {
     return (
@@ -22,22 +23,22 @@ export default function HeroSection() {
                             Certified Yoga Alliance Teacher offering Online & In-studio classes designed to help you reconnect with your body and mind.
                         </p>
 
-                        {/* Buttons with Links */}
-                        {/* <div className="flex flex-col sm:flex-row gap-4">
-                            <a href="#offerings">
+                        <div className="flex flex-col sm:flex-row gap-4">
+                            <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer">
                                 <Button className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 py-6 text-base shadow-md hover:translate-y-[-2px] transition-all">
-                                    View Class Schedule
+                                    <Instagram className="w-4 h-4 mr-2" />
+                                    Book via Instagram DM
                                 </Button>
                             </a>
-                            <a href="#contact">
+                            <a href="#offerings">
                                 <Button
                                     variant="outline"
                                     className="w-full sm:w-auto border-2 border-primary text-primary hover:bg-primary/10 rounded-full px-8 py-6 text-base bg-transparent"
                                 >
-                                    Corporate Inquiries
+                                    View Offerings
                                 </Button>
                             </a>
-                        </div> */}
+                        </div>
 
                         {/* Location Tag */}
                         <p className="text-muted text-sm mt-6 flex items-center gap-2 font-medium">

@@ -1,61 +1,94 @@
 import {
     User, Users, Briefcase, Sparkles,
-    Clock, MapPin, Video, CheckCircle2
+    Clock, MapPin, Video, CheckCircle2, Instagram
 } from "lucide-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
+import { CONTACT } from "@/lib/contact"
+
+type QuickFact = {
+    icon: 'clock' | 'map' | 'video'
+    text: string
+}
 
 const offerings = [
-    {
-        id: "personal",
-        title: "Personal Coaching",
-        description: "One-on-one tailored sessions focused entirely on your unique body, fitness level, and personal wellness goals. We move at your pace to ensure deep healing and alignment.",
-        icon: User,
-        femaleOnly: true,
-        features: [
-            "Highly customized to your health conditions",
-            "Flexible scheduling options",
-            "Private Practice Room environment",
-        ],
-    },
     {
         id: "group",
         title: "Group Classes",
         description: "Small, intimate classes designed to ensure personalized attention while building a supportive, uplifting community. Perfect for all levels.",
         icon: Users,
-        femaleOnly: true,
+        audience: "Female Only",
+        facts: [
+            { icon: 'clock' as const, text: '60-minute sessions' },
+            { icon: 'map' as const, text: 'In-Studio (North Nazimabad) / ORA Gym & Padel (PECHS)' },
+            { icon: 'clock' as const, text: 'Morning classes at ORA Gym & Padel — 3 days/week, 10:00 AM – 11:00 AM (alongside studio sessions)' },
+        ] satisfies QuickFact[],
         features: [
-            "Limited to 5-15 students per class",
+            "Limited to 6–10 participants",
             "Batch-based structured courses available",
             "Drop-in sessions (limited availability)",
         ],
+        quotationNote: null as string | null,
+    },
+    {
+        id: "personal",
+        title: "Personal Coaching",
+        description: "One-on-one tailored sessions focused entirely on your unique body, fitness level, and personal wellness goals. We move at your pace to ensure deep healing and alignment.",
+        icon: User,
+        audience: "Female Only",
+        facts: [
+            { icon: 'clock' as const, text: '50–60 minutes' },
+            { icon: 'map' as const, text: 'In-Studio (North Nazimabad)' },
+            { icon: 'video' as const, text: 'Online (Zoom / Google Meet)' },
+        ] satisfies QuickFact[],
+        features: [
+            "Highly customized to your health conditions",
+            "Flexible scheduling options",
+            "Private Practice Room environment",
+        ],
+        quotationNote: null as string | null,
     },
     {
         id: "corporate",
         title: "Corporate Wellness",
         description: "Bring mindfulness to the workplace. Tailored sessions designed to reduce stress, improve posture, and boost team morale in high-pressure environments.",
         icon: Briefcase,
-        femaleOnly: false,
+        audience: "Mixed / Female Only",
+        facts: [
+            { icon: 'clock' as const, text: '60 minutes' },
+            { icon: 'map' as const, text: "On-Site (At Client's Office / Venue)" },
+        ] satisfies QuickFact[],
         features: [
             "For corporate teams & organizations",
-            "Stress & anxiety management focus",
-            "On-site or virtual sessions",
+            "Chair Yoga / On-Mat",
+            "Stress & Anxiety Management, Focus & Productivity",
         ],
+        quotationNote: "Quotation shared on request",
     },
     {
         id: "workshops",
         title: "Workshops & Retreats",
         description: "Deepen your practice with our specialized events, designed for intensive healing, learning, and lifestyle balance.",
         icon: Sparkles,
-        femaleOnly: false,
+        audience: null as string | null,
+        facts: [
+            { icon: 'map' as const, text: 'Chosen / Outdoor Location' },
+        ] satisfies QuickFact[],
         features: [
             "Weekend wellness workshops",
             "Corporate wellness retreats",
             "Special meditation intensives & seasonal programs",
         ],
+        quotationNote: "Quotation shared on request",
     },
 ]
+
+function FactIcon({ type }: { type: QuickFact['icon'] }) {
+    if (type === 'map') return <MapPin className="w-4 h-4 text-primary shrink-0" />
+    if (type === 'video') return <Video className="w-4 h-4 text-primary shrink-0" />
+    return <Clock className="w-4 h-4 text-primary shrink-0" />
+}
 
 export default function OfferingsTabs() {
     return (
@@ -75,7 +108,7 @@ export default function OfferingsTabs() {
                     </p>
                 </div>
 
-                <Tabs defaultValue="personal" className="w-full">
+                <Tabs defaultValue="group" className="w-full">
                     <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 bg-secondary/50 rounded-xl h-auto!">
                         {offerings.map((offering) => (
                             <TabsTrigger
@@ -100,9 +133,9 @@ export default function OfferingsTabs() {
                                                 <div className="p-3 bg-primary/10 rounded-xl">
                                                     <Icon className="w-6 h-6 text-primary" />
                                                 </div>
-                                                {offering.femaleOnly && (
+                                                {offering.audience && (
                                                     <Badge variant="secondary" className="bg-fuchsia-100 text-fuchsia-800 hover:bg-fuchsia-100 border-none font-semibold">
-                                                        Female Only
+                                                        {offering.audience}
                                                     </Badge>
                                                 )}
                                             </div>
@@ -113,18 +146,12 @@ export default function OfferingsTabs() {
 
                                             {/* Quick Facts */}
                                             <div className="space-y-3 pt-6 border-t border-border/50">
-                                                <div className="flex items-center gap-3 text-sm text-foreground/80">
-                                                    <Clock className="w-4 h-4 text-primary" />
-                                                    <span>35–40 Min Sessions</span>
-                                                </div>
-                                                <div className="flex items-center gap-3 text-sm text-foreground/80">
-                                                    <MapPin className="w-4 h-4 text-primary" />
-                                                    <span>In-Studio (North Nazimabad)</span>
-                                                </div>
-                                                <div className="flex items-center gap-3 text-sm text-foreground/80">
-                                                    <Video className="w-4 h-4 text-primary" />
-                                                    <span>Online via Zoom/Meet</span>
-                                                </div>
+                                                {offering.facts.map((fact) => (
+                                                    <div key={fact.text} className="flex items-start gap-3 text-sm text-foreground/80">
+                                                        <FactIcon type={fact.icon} />
+                                                        <span>{fact.text}</span>
+                                                    </div>
+                                                ))}
                                             </div>
                                         </div>
 
@@ -132,13 +159,27 @@ export default function OfferingsTabs() {
                                         <div className="md:w-1/2 p-8 md:p-10 bg-background flex flex-col justify-center">
                                             <h4 className="font-semibold text-lg mb-6">What to expect:</h4>
                                             <ul className="space-y-4">
-                                                {offering.features.map((feature, i) => (
-                                                    <li key={i} className="flex items-start gap-3 text-foreground/80">
+                                                {offering.features.map((feature) => (
+                                                    <li key={feature} className="flex items-start gap-3 text-foreground/80">
                                                         <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                                                         <span>{feature}</span>
                                                     </li>
                                                 ))}
                                             </ul>
+                                            {offering.quotationNote && (
+                                                <p className="mt-6 text-sm font-medium text-primary italic">
+                                                    {offering.quotationNote}
+                                                </p>
+                                            )}
+                                            <a
+                                                href={CONTACT.instagramUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="mt-8 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6 py-3 font-semibold transition w-full sm:w-auto"
+                                            >
+                                                <Instagram className="w-4 h-4" />
+                                                Book via Instagram DM
+                                            </a>
                                         </div>
                                     </div>
                                 </Card>
@@ -151,200 +192,3 @@ export default function OfferingsTabs() {
         </section>
     )
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import {
-//     User,
-//     Users,
-//     Briefcase,
-//     Sparkles,
-//     Clock,
-//     MapPin,
-//     Video,
-//     CheckCircle2
-// } from "lucide-react"
-// import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-// import { Badge } from "@/components/ui/badge"
-// import { cn } from "@/lib/utils"
-
-// const offerings = [
-//     {
-//         id: "personal",
-//         title: "Personal Coaching",
-//         description: "One-on-one tailored sessions focused entirely on your unique body, fitness level, and personal wellness goals.",
-//         icon: User,
-//         femaleOnly: true,
-//         features: [
-//             "Highly customized to your health conditions",
-//             "Flexible scheduling options",
-//             "Private Practice Room environment",
-//         ],
-//     },
-//     {
-//         id: "group",
-//         title: "Group Classes",
-//         description: "Small, intimate classes designed to ensure personalized attention while building a supportive community.",
-//         icon: Users,
-//         femaleOnly: true,
-//         features: [
-//             "Limited to 5–15 students per class",
-//             "Batch-based structured courses available",
-//             "Drop-in sessions (limited availability)",
-//         ],
-//     },
-//     {
-//         id: "corporate",
-//         title: "Corporate Wellness",
-//         description: "Bring mindfulness to the workplace. Tailored sessions designed to reduce stress, improve posture, and boost team morale.",
-//         icon: Briefcase,
-//         femaleOnly: false,
-//         features: [
-//             "For corporate teams & organizations",
-//             "Stress & anxiety management focus",
-//             "On-site or virtual sessions",
-//         ],
-//     },
-//     {
-//         id: "workshops",
-//         title: "Workshops & Retreats",
-//         description: "Deepen your practice with our specialized events, designed for intensive healing, learning, and lifestyle balance.",
-//         icon: Sparkles,
-//         femaleOnly: false,
-//         features: [
-//             "Weekend wellness workshops",
-//             "Corporate wellness retreats",
-//             "Special meditation intensives & seasonal programs",
-//         ],
-//     },
-// ]
-
-// const stylesAndFocus = [
-//     "Hatha Yoga", "Vinyasa Flow", "Power Yoga", "Pranayama (Breathwork)",
-//     "Beginner Programs", "Meditation & Mindfulness", "Stress & Anxiety Relief",
-//     "Women's Wellness & Hormonal Balance", "Back Pain & Posture Correction"
-// ]
-
-// export default function OfferingsSection() {
-//     return (
-//         <section id="offerings" className="py-24 bg-background">
-//             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-//                 {/* Section Header */}
-//                 <div className="text-center max-w-3xl mx-auto mb-16">
-//                     <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-3">Find Your Flow</p>
-//                     <h2 className="text-4xl font-serif text-foreground mb-6">Our Offerings</h2>
-//                     <p className="text-muted-foreground text-lg">
-//                         Whether you are a complete beginner or looking for holistic fitness, we have a structured practice designed to help you reconnect with yourself.
-//                     </p>
-//                 </div>
-
-//                 {/* Global Highlights Bar */}
-//                 <div className="flex flex-wrap justify-center gap-6 md:gap-12 mb-16">
-//                     <div className="flex items-center gap-3 text-foreground/80">
-//                         <Clock className="w-5 h-5 text-primary" />
-//                         <span className="font-medium">35–40 Min Sessions</span>
-//                     </div>
-//                     <div className="flex items-center gap-3 text-foreground/80">
-//                         <MapPin className="w-5 h-5 text-primary" />
-//                         <span className="font-medium">In-Studio (North Nazimabad)</span>
-//                     </div>
-//                     <div className="flex items-center gap-3 text-foreground/80">
-//                         <Video className="w-5 h-5 text-primary" />
-//                         <span className="font-medium">Online via Zoom/Meet</span>
-//                     </div>
-//                 </div>
-
-//                 {/* Offerings Grid */}
-//                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-//                     {offerings.map((offering) => {
-//                         const Icon = offering.icon
-//                         return (
-//                             <Card key={offering.id} className="border-border/50 shadow-sm hover:shadow-md transition-shadow duration-300">
-//                                 <CardHeader className="pb-4">
-//                                     <div className="flex justify-between items-start mb-4">
-//                                         <div className="p-3 bg-primary/10 rounded-xl">
-//                                             <Icon className="w-6 h-6 text-primary" />
-//                                         </div>
-//                                         {offering.femaleOnly && (
-//                                             <Badge variant="secondary" className="bg-fuchsia-100 text-fuchsia-800 hover:bg-fuchsia-100 border-none font-semibold">
-//                                                 Female Only
-//                                             </Badge>
-//                                         )}
-//                                     </div>
-//                                     <CardTitle className="text-2xl font-serif">{offering.title}</CardTitle>
-//                                     <CardDescription className="text-base text-foreground/70 mt-2 leading-relaxed">
-//                                         {offering.description}
-//                                     </CardDescription>
-//                                 </CardHeader>
-//                                 <CardContent>
-//                                     <ul className="space-y-3">
-//                                         {offering.features.map((feature, i) => (
-//                                             <li key={i} className="flex items-start gap-3 text-sm text-foreground/80">
-//                                                 <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
-//                                                 <span>{feature}</span>
-//                                             </li>
-//                                         ))}
-//                                     </ul>
-//                                 </CardContent>
-//                             </Card>
-//                         )
-//                     })}
-//                 </div>
-
-//                 {/* Styles & Focus Areas Cloud */}
-//                 <div className="text-center bg-secondary/50 rounded-3xl p-8 md:p-12">
-//                     <h3 className="text-xl font-serif mb-6 text-foreground">Styles & Focus Areas</h3>
-//                     <div className="flex flex-wrap justify-center gap-3">
-//                         {stylesAndFocus.map((style) => (
-//                             <Badge key={style} variant="outline" className="text-sm py-1.5 px-4 bg-background/50 border-primary/20 text-foreground/80">
-//                                 {style}
-//                             </Badge>
-//                         ))}
-//                     </div>
-//                     <p className="text-sm text-muted-foreground mt-8 max-w-2xl mx-auto">
-//                         *Students with serious medical conditions should consult a physician before joining. Modifications are always provided, but yoga is a supportive wellness practice, not a replacement for medical treatment.
-//                     </p>
-//                 </div>
-
-//             </div>
-//         </section>
-//     )
-// }

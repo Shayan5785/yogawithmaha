@@ -1,61 +1,93 @@
-import Link from 'next/link'
 import {
   CalendarDays,
   CheckCircle2,
   Clock,
   Crown,
+  Info,
   Sparkles,
   Ticket,
+  User,
   Users,
+  Instagram,
   type LucideIcon,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
-import { getWhatsAppBookingUrl } from '@/lib/contact'
+import { CONTACT } from '@/lib/contact'
 
 const plans: {
   label: string
   title: string
+  subtitle: string
   price: string
   period: string
-  perClass?: string
   icon: LucideIcon
   features: string[]
   highlighted?: boolean
 }[] = [
     {
       label: 'Flexibility',
-      title: 'Drop-in',
-      price: '2,000',
+      title: 'Drop-In (Single Class)',
+      subtitle: '50–60 minutes • Female Only',
+      price: '2,500',
       period: 'per class',
       icon: Ticket,
-      features: ['Access to any session anytime', 'No commitment required'],
+      features: [
+        'Access to On-Site or Online group class',
+        'No commitment required',
+        'Prior booking / Subject to space availability',
+      ],
     },
     {
       label: 'Most Popular',
-      title: '8 Classes',
-      price: '9,000',
+      title: '8 Classes / Month',
+      subtitle: 'Group Class • On-Site / Online • 2 classes per week',
+      price: '10,000',
       period: 'per month',
-      perClass: '2,000 PKR per class',
       icon: CalendarDays,
-      features: ['Unlimited Classes', 'Unlimited Pass', 'Workshop Discount'],
+      features: [
+        '2 classes per week',
+        '4-week program validity',
+        'Commitment required',
+        'On-Site & Online options',
+      ],
       highlighted: true,
     },
     {
       label: 'Best Value',
-      title: '12 Classes',
+      title: '12 Classes / Month',
+      subtitle: 'Group Class • On-Site / Online • 3 classes per week',
       price: '12,000',
       period: 'per month',
-      perClass: '1,000 PKR per class',
       icon: Crown,
-      features: ['Unlimited Classes', '1 Guest Pass', 'Workshop Discount'],
+      features: [
+        '3 classes per week',
+        '4-week program validity',
+        'Commitment required',
+        'On-Site & Online options',
+      ],
+    },
+    {
+      // TODO: Confirm exact personal 1-on-1 rate with Maha
+      label: 'Personal',
+      title: 'Personal 1-on-1 Coaching',
+      subtitle: 'Personal 1-on-1 • On-Site / Online • 2 classes per week',
+      price: '25,000',
+      period: 'per month',
+      icon: User,
+      features: [
+        '8 personalized 1-on-1 sessions',
+        'Customized to your health & goals',
+        '4-week program validity',
+        'In-Studio (North Nazimabad) or Online (Zoom / Google Meet)',
+      ],
     },
   ]
 
 const highlights = [
-  { icon: Clock, text: '35–40 Min Sessions' },
+  { icon: Clock, text: '50–60 Min Sessions' },
   { icon: Users, text: 'Small Group Classes' },
   { icon: Sparkles, text: 'Female Only Studio' },
 ]
@@ -80,6 +112,14 @@ export default function PricingSection() {
           </p>
         </div>
 
+        {/* Booking Policy Notice */}
+        <div className="mb-10 max-w-3xl mx-auto flex items-start gap-3 rounded-xl border border-primary/20 bg-background/80 px-5 py-4 text-sm text-foreground/80 shadow-sm">
+          <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+          <p className="font-medium leading-relaxed">
+            Walk-ins are not allowed — prior booking required via Instagram DM.
+          </p>
+        </div>
+
         {/* Quick Highlights */}
         <div className="flex flex-wrap justify-center gap-4 sm:gap-8 mb-12">
           {highlights.map(({ icon: Icon, text }) => (
@@ -94,7 +134,7 @@ export default function PricingSection() {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 items-stretch">
           {plans.map((plan) => {
             const Icon = plan.icon
             return (
@@ -131,6 +171,9 @@ export default function PricingSection() {
                   <h3 className="text-2xl font-serif font-bold text-foreground mb-1">
                     {plan.title}
                   </h3>
+                  <p className="text-xs text-primary font-medium mb-3 leading-relaxed">
+                    {plan.subtitle}
+                  </p>
 
                   {/* Price */}
                   <div className="mb-1">
@@ -141,9 +184,6 @@ export default function PricingSection() {
                       <span className="text-sm font-semibold text-muted">PKR</span>
                     </div>
                     <p className="text-sm text-muted mt-1">{plan.period}</p>
-                    {plan.perClass && (
-                      <p className="text-xs text-primary font-medium mt-2">{plan.perClass}</p>
-                    )}
                   </div>
 
                   <div className="h-px bg-border/60 my-6" />
@@ -169,11 +209,12 @@ export default function PricingSection() {
                     variant={plan.highlighted ? 'default' : 'secondary'}
                   >
                     <a
-                      href={getWhatsAppBookingUrl(plan.title, plan.price)}
+                      href={CONTACT.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Book on WhatsApp
+                     
+                      Book via Instagram DM
                     </a>
                   </Button>
                 </div>

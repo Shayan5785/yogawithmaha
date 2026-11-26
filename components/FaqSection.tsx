@@ -12,13 +12,11 @@ import {
     ChevronDown,
     SearchX,
     Mail,
-    MessageCircle
+    Instagram
 } from 'lucide-react';
 import Link from 'next/link';
-import { getWhatsAppUrl } from '@/lib/contact';
-import { WhatsAppIcon } from './WhatsAppFloat';
+import { CONTACT } from '@/lib/contact';
 
-// --- Data Configuration ---
 const categories = [
     { id: 'all', label: 'All Questions', icon: <LayoutGrid className="w-5 h-5" /> },
     { id: 'beginners', label: 'New Students', icon: <Hand className="w-5 h-5" /> },
@@ -42,7 +40,19 @@ const faqs = [
     {
         id: 3,
         question: "What should I wear to class?",
-        answer: "Wear clothing that allows you to move freely and breathe easily. Leggings, joggers, or shorts coupled with a fitted t-shirt or tank top work best. You want to avoid anything too baggy that might get in the way during inversions (like Downward Dog).",
+        answer: "Wear clothing that allows you to move freely and breathe easily — fitted tops with comfortable bottoms such as leggings work best. Avoid anything too baggy that might get in the way during inversions (like Downward Dog). Yoga is practiced barefoot, so leave shoes and socks off the mat.",
+        category: 'beginners'
+    },
+    {
+        id: 10,
+        question: "What is Yoga?",
+        answer: "Yoga is a holistic practice that unites physical postures (asanas), breath control (pranayama), and mindfulness. Together, these elements build strength and flexibility in the body while cultivating mental clarity, emotional balance, and a deeper connection between body and mind.",
+        category: 'beginners'
+    },
+    {
+        id: 11,
+        question: "What are the Limbs of Yoga?",
+        answer: "Patanjali's Eight Limbs of Yoga offer a complete path for living and practicing with awareness: Yama (ethical restraints), Niyama (personal observances), Asana (physical postures), Pranayama (breath control), Pratyahara (withdrawal of the senses), Dharana (concentration), Dhyana (meditation), and Samadhi (absorption / union). Each limb supports the next, guiding practitioners from outer discipline toward inner stillness.",
         category: 'beginners'
     },
     {
@@ -87,7 +97,6 @@ const FaqSection = () => {
     const [activeCategory, setActiveCategory] = useState('all');
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-    // Filter Logic
     const filteredFaqs = activeCategory === 'all'
         ? faqs
         : faqs.filter(faq => faq.category === activeCategory);
@@ -98,8 +107,6 @@ const FaqSection = () => {
 
     return (
         <section id="faqs" className='relative'>
-            {/* Background Decor */}
-            {/* <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" /> */}
             <div className="absolute top-0 left-0 -translate-y-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative pt-32 pb-20 px-4 md:px-12 text-center overflow-hidden">
@@ -114,22 +121,14 @@ const FaqSection = () => {
                         Frequently Asked <span className="text-primary underline decoration-secondary decoration-4 underline-offset-4">Questions</span>
                     </h1>
                     <p className="text-lg md:text-xl text-muted max-w-2xl mx-auto leading-relaxed">
-                        Whether you're a complete beginner or an experienced yogi, find answers to common questions about my classes, philosophy, and studio policies.
+                        Whether you&apos;re a complete beginner or an experienced yogi, find answers to common questions about my classes, philosophy, and studio policies.
                     </p>
                 </div>
-
-                {/* Decorative Background Element */}
-                {/* <div className="absolute top-0 left-0 w-full h-full -z-10 opacity-5 pointer-events-none">
-                    <div className="absolute top-10 right-10 w-64 h-64 bg-primary rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-10 left-10 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
-                </div> */}
             </div>
 
             <div className="flex-grow w-full max-w-6xl mx-auto px-4 md:px-8 pb-24 grid md:grid-cols-12 gap-12">
 
-                {/* Left Sidebar: Categories & Visual */}
                 <aside className="md:col-span-4 lg:col-span-3 space-y-8">
-                    {/* Filter Controls */}
                     <div className="bg-card rounded-2xl p-6 shadow-sm border border-border sticky top-32">
                         <h3 className="text-foreground font-bold mb-4 text-lg">Browse Topics</h3>
                         <div className="space-y-2 flex flex-col">
@@ -151,7 +150,6 @@ const FaqSection = () => {
                     </div>
                 </aside>
 
-                {/* Right Content: Accordion */}
                 <div className="md:col-span-8 lg:col-span-9">
                     <div className="space-y-4">
                         {filteredFaqs.length > 0 ? (
@@ -163,7 +161,6 @@ const FaqSection = () => {
                                         key={faq.id}
                                         className="group bg-card rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-transparent hover:border-border overflow-hidden"
                                     >
-                                        {/* Header */}
                                         <button
                                             onClick={() => toggleFaq(faq.id)}
                                             className="w-full flex justify-between items-center p-6 text-left focus:outline-none"
@@ -182,9 +179,8 @@ const FaqSection = () => {
                                             />
                                         </button>
 
-                                        {/* Content */}
                                         <div
-                                            className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
+                                            className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[28rem] opacity-100' : 'max-h-0 opacity-0'}`}
                                         >
                                             <div className="px-6 pb-6 pt-0 pl-16">
                                                 <p className="text-muted leading-relaxed border-l-2 border-border pl-4">
@@ -196,7 +192,6 @@ const FaqSection = () => {
                                 );
                             })
                         ) : (
-                            /* Empty State */
                             <div className="flex flex-col items-center justify-center py-20 text-center animate-in fade-in">
                                 <SearchX className="w-16 h-16 text-muted mb-4" />
                                 <p className="text-muted text-lg">No questions found in this category.</p>
@@ -212,33 +207,39 @@ const FaqSection = () => {
                 </div>
             </div>
 
-            {/* Footer / CTA */}
             <div className="bg-secondary/30 py-16 px-4">
                 <div className="max-w-4xl mx-auto bg-card rounded-3xl p-8 md:p-12 shadow-xl flex flex-col md:flex-row items-center gap-8 relative overflow-hidden border border-border">
                     <div className="w-full md:w-2/3 relative z-10">
                         <h2 className="text-3xl font-serif font-bold text-primary mb-4">Still have questions?</h2>
                         <p className="text-muted mb-8">
-                            I'm here to help you on your wellness journey. If you couldn't find what you were looking for, feel free to reach out directly.
+                            I&apos;m here to help you on your wellness journey. If you couldn&apos;t find what you were looking for, feel free to reach out directly.
                         </p>
                         <div className="flex flex-wrap gap-4">
-                            <Link href="#contact" className="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:bg-primary/90 transition shadow-md flex items-center gap-2 justify-center w-full md:w-auto">
-                                <WhatsAppIcon className="w-4 h-4" />
-                                Book on WhatsApp
-                            </Link>
-                            <Link href={getWhatsAppUrl()} className="bg-transparent border-2 border-primary text-primary px-8 py-3 rounded-full font-semibold hover:bg-secondary transition flex items-center gap-2 justify-center w-full md:w-auto" target="_blank" rel="noopener noreferrer">
+                            <a
+                                href={CONTACT.instagramUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:bg-primary/90 transition shadow-md flex items-center gap-2 justify-center w-full md:w-auto"
+                            >
+                                <Instagram className="w-4 h-4" />
+                                DM on Instagram
+                            </a>
+                            <Link
+                                href="/contact"
+                                className="bg-transparent border-2 border-primary text-primary px-8 py-3 rounded-full font-semibold hover:bg-secondary transition flex items-center gap-2 justify-center w-full md:w-auto"
+                            >
                                 <Mail className="w-4 h-4" />
-                                Contact Me
+                                Contact Page
                             </Link>
                         </div>
                     </div>
 
                     <div className="w-full md:w-1/3 flex justify-center relative z-10">
                         <div className="w-32 h-32 md:w-40 md:h-40 bg-primary/10 rounded-full flex items-center justify-center shadow-inner">
-                            <Image src="/flowers.png" width={120} height={120} alt='' className='bg-red' />
+                            <Image src="/flowers.png" width={120} height={120} alt="" />
                         </div>
                     </div>
 
-                    {/* Decor */}
                     <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-secondary to-transparent rounded-bl-full -z-0 pointer-events-none"></div>
                 </div>
             </div>

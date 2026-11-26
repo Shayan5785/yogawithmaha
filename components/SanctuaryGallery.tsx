@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { CheckCircle, Lock, Sun, Sparkles, X, ZoomIn } from 'lucide-react';
+import { Flower2, Sparkles, ShowerHead, Waves, X, ZoomIn } from 'lucide-react';
 
 const galleryItems = [
     {
@@ -40,10 +40,10 @@ const galleryItems = [
 ];
 
 const features = [
-    { icon: <CheckCircle className="w-6 h-6 text-primary" />, label: 'Spotless Clean' },
-    { icon: <Lock className="w-6 h-6 text-primary" />, label: 'Secure Lockers' },
-    { icon: <Sun className="w-6 h-6 text-primary" />, label: 'Natural Light' },
-    { icon: <Sparkles className="w-6 h-6 text-primary" />, label: 'Premium Mats' },
+    { icon: <Waves className="w-6 h-6 text-primary" />, label: 'Premium Rubber Mats' },
+    { icon: <Flower2 className="w-6 h-6 text-primary" />, label: 'Peaceful Environment' },
+    { icon: <Sparkles className="w-6 h-6 text-primary" />, label: 'All Yoga Props' },
+    { icon: <ShowerHead className="w-6 h-6 text-primary" />, label: 'Changing / Washroom Facility' },
 ];
 
 const SanctuaryGallery = () => {
